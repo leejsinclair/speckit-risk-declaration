@@ -1,0 +1,72 @@
+# Git hooks, run by https://pre-commit.com. Install once per clone: pre-commit install
+# Hooks only check; none of them changes a file.
+minimum_pre_commit_version: "4.0.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-merge-conflict
+        exclude: ^tests/fixtures/
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+        name: Python lint and security lint (ruff)
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+        name: Markdown lint
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: secrets in the staged changes
+        stages: [pre-commit]
+      - id: gitleaks
+        alias: gitleaks-history
+        name: secrets in the history
+        entry: gitleaks git --redact --no-banner
+        always_run: true # a secret added and then deleted leaves no changed file to trigger on
+        stages: [pre-push]
+
+  - repo: local
+    hooks:
+      # Invisible and text-reordering characters can hide instructions from a reviewer, which
+      # matters in files that agents read as prompts. The pattern matches their UTF-8 bytes:
+      # U+00AD, U+200B-200F, U+202A-202E, U+2060-2064, U+2066-2069, U+FEFF, U+E0000-E007F.
+      - id: hidden-characters
+        name: no hidden or bidirectional characters
+        language: pygrep
+        entry: '\xc2\xad|\xe2\x80[\x8b-\x8f\xaa-\xae]|\xe2\x81[\xa0-\xa4\xa6-\xa9]|\xef\xbb\xbf|\xf3\xa0[\x80\x81]'
+        types: [text]
+      # Link targets that run code or read local files, and unencrypted links to other hosts.
+      - id: markdown-unsafe-links
+        name: no unsafe Markdown links
+        language: pygrep
+        entry: '(\]\(|^\s*\[[^\]]+\]:)\s*<?\s*((javascript|vbscript|data|file):|http://(?!(localhost|127\.0\.0\.1)\b))'
+        args: [--ignore-case]
+        types: [markdown]
+        exclude: ^tests/fixtures/
+
+      - id: tests
+        name: test suite
+        # Never the paid live agent trials, and never git settings inherited from the hook.
+        entry: >-
+          env -u RISK_LIVE_MODEL -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE
+          python3 -B -m unittest discover -s tests -t . -p test_*.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

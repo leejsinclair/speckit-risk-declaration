@@ -1,0 +1,20 @@
+# Python lint and security lint. Rules: https://docs.astral.sh/ruff/rules/
+target-version = "py39"
+line-length = 120
+extend-exclude = [".specify", ".claude", "tests/fixtures"]
+
+[lint]
+select = [
+    "E", "W", "F", # errors and warnings
+    "B",           # likely bugs
+    "S",           # security (the flake8-bandit rules)
+    "I",           # import order
+    "UP", "C4", "SIM", "PLE", "RUF", # clearer code
+]
+ignore = [
+    "SIM108", # if/else blocks are often easier to read than long conditional expressions
+]
+
+[lint.per-file-ignores]
+# Tests start the helper and local tools with fixed arguments, and unpack the helper's results.
+"tests/**" = ["RUF012", "RUF059", "S603", "S607"]

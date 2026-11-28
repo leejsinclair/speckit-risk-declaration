@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.specify/extensions/.cache/
+.DS_Store

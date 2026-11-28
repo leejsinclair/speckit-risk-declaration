@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "integrated-tdd": {
+      "version": "0.3.0",
+      "source": "local",
+      "manifest_hash": "sha256:baf07e56b41e05c9901e4f6f0e336d62327ef8c923eeb6e814fd0cc5eb8749b4",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": [],
+      "installed_at": "2026-11-28T02:31:22.614229+00:00"
+    }
+  }
+}

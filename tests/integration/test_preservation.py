@@ -21,19 +21,23 @@ class Preservation(unittest.TestCase):
         support.write(project.feature / "tests" / "tdd-evidence.md", EVIDENCE)
         draft = project.block_file(support.block("Elevated", criteria_version="2026-11-20"))
         before = project.snapshot()
+        spec = {"specs/001-demo/spec.md"}
 
+        # Each step with the files it must change and the files it may change.
         steps = (
-            ("write", "--spec", project.spec, "--block", draft),
-            ("validate", "--spec", project.spec),
-            ("align", "--feature-dir", project.feature),
-            ("write", "--spec", project.spec, "--block", draft, "--mode", "recheck"),
+            (("write", "--spec", project.spec, "--block", draft), spec, spec),
+            (("validate", "--spec", project.spec), set(), set()),
+            (("align", "--feature-dir", project.feature), set(), set()),
+            (("write", "--spec", project.spec, "--block", draft, "--mode", "recheck"), set(), spec),
         )
-        for step in steps:
+        for step, required, allowed in steps:
             code, _, raw = support.run(*step, cwd=project.root)
             self.assertEqual(0, code, raw)
             after = project.snapshot()
             changed = {name for name in set(before) | set(after) if before.get(name) != after.get(name)}
-            self.assertEqual({"specs/001-demo/spec.md"}, changed, step[0])
+            self.assertLessEqual(required, changed, step[0])
+            self.assertLessEqual(changed, allowed, step[0])
+            before = after
             text = after["specs/001-demo/spec.md"].decode()
             self.assertEqual(BEFORE, text.split("## Declared Change Risk", 1)[0])
             self.assertTrue(text.endswith("```\n\n" + AFTER), text)

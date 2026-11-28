@@ -8,6 +8,7 @@ extension:
   category: "process"
   effect: "read-write"
   author: "Lee Sinclair"
+  repository: "https://github.com/leejsinclair/speckit-risk-declaration"
   license: "MIT"
 
 requires:

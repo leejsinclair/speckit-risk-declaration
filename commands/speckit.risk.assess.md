@@ -175,18 +175,26 @@ The developer may add, edit or remove items first. Mark each item's `provenance`
 `removed_obligations` with `human_removed`.
 
 - **Confirms the recommended class**: `rationale_source` is `ai_accepted`; no rationale is needed.
-- **Chooses a higher class**: record their rationale as `human_written` if they give one.
+- **Chooses a higher class**: record their rationale as `human_written` if they give one. If
+  they give none, draft one that explains the class they chose, show it to them, and record it
+  as `ai_accepted`. Do not reuse your recommendation's rationale: it argues for a lower class.
+  When their confirmation came in their input and you cannot ask, show the draft in your report.
 - **Chooses a class below your recommendation or below a factor minimum**: ask them for a
   rationale in their own words and record it as `human_written`. Never write it for them or
-  reuse yours. Without it, the assessment stays incomplete: tell them why. Do not block
-  anything else they want to do.
+  reuse yours. Without it, the decision is not recorded: an unconfirmed assessment stays
+  incomplete and an earlier confirmation stands. Tell them why. Do not block anything else
+  they want to do.
 - **Declines, skips, does not answer, or you cannot ask** (for example a non-interactive run):
   the assessment stays as it is stored. A draft is not a confirmation.
 
 ### 8. Save the answer
 
 When the developer confirms, add their decision to the block and write it. When they changed
-items without confirming, write the block again, still `incomplete`.
+items without confirming:
+
+- **No confirmation stored**: write the block again, still `incomplete`.
+- **A confirmation stored**: write nothing. The stored block stays as it is, and the helper
+  refuses to replace it with a draft. Say that the changes are saved only when they confirm.
 
 ### Writing the block
 
@@ -308,10 +316,14 @@ the criteria file to close a gap: tell the developer what is missing.
 
 ### 5. Print the PR reference blocks
 
+After the write, run `HELPER align --feature-dir "<FEATURE_DIR>"` again: the obligations may
+have changed since step 1. Take the gaps, orphaned references and PR reference blocks you
+report from this second run.
+
 End the re-check by printing, verbatim and each in its own code block, every `pr_references`
-block that `align` returned, headed by its `group`. The developer pastes the matching one into
-a pull request description (or its commit trailers) so that review tooling can link the PR to
-this declaration:
+block that the second run returned, headed by its `group`. The developer pastes the matching
+one into a pull request description (or its commit trailers) so that review tooling can link
+the PR to this declaration:
 
 ```text
 Spec: specs/001-example

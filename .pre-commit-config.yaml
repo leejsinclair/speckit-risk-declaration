@@ -55,7 +55,7 @@ repos:
       - id: markdown-unsafe-links
         name: no unsafe Markdown links
         language: pygrep
-        entry: '(\]\(|^\s*\[[^\]]+\]:)\s*<?\s*((javascript|vbscript|data|file):|http://(?!(localhost|127\.0\.0\.1)(:\d*)?(?=[/?#)>\s]|$)(?![^/?#\s]*@)))'
+        entry: '((\]\(|^\s*\[[^\]]+\]:)\s*<?\s*|<)((javascript|vbscript|data|file):|http://(?!(localhost|127\.0\.0\.1)(:\d*)?(?=[/?#)>\s]|$)(?![^/?#\s]*@)))'
         args: [--ignore-case]
         types: [markdown]
         exclude: ^tests/fixtures/

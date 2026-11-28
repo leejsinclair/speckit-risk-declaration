@@ -34,6 +34,17 @@ class UnsafeLinkHook(unittest.TestCase):
             "http://localhost:evil/a", "<http://localhost.evil.example>",
         ), blocked=True)
 
+    def test_autolinks_follow_the_same_rule(self):
+        pattern = hook_pattern()
+        for line, blocked in (
+            ("<http://example.com/a>", True), ("See <http://localhost.evil.example> now.", True),
+            ("<javascript:run()>", True), ("<file:///etc/hosts>", True),
+            ("<http://localhost>", False), ("See <http://127.0.0.1:9000/a> now.", False),
+            ("<https://example.com/a>", False),
+        ):
+            with self.subTest(line):
+                self.assertEqual(blocked, bool(pattern.search(line)))
+
     def test_other_unsafe_targets_are_blocked(self):
         self.check((
             "http://example.com", "javascript:run()", "vbscript:run()", "data:text/html,x", "file:///etc/hosts",

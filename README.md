@@ -11,28 +11,53 @@ It supports security risk-management practices, but it
 
 ## Requirements
 
-- Spec Kit CLI (`specify`) with extension support; the minimum version is stated in
-  `extension.yml`.
+- [Spec Kit](https://github.com/github/spec-kit) CLI (`specify`) 0.15.0 or later.
 - Python 3.9 or later. The helper uses the standard library only.
 
 No other extension is required.
 
 ## Install
 
-From a Spec Kit project:
+From the root of a Spec Kit project, install the
+[released version](https://github.com/leejsinclair/speckit-risk-declaration/releases):
+
+```bash
+specify extension add risk --from https://github.com/leejsinclair/speckit-risk-declaration/archive/refs/tags/v0.1.0.zip
+```
+
+Spec Kit warns that a URL bypasses its trusted extension catalogs and asks you to confirm.
+Answer `y` to continue. The extension is not listed in a catalog, so
+`specify extension add risk` without `--from` does not find it.
+
+This adds the command `speckit.risk.assess` and two optional hooks. To check the result:
+
+```bash
+specify extension list
+```
+
+To move to another version, or to reinstall, use that version's URL and add `--force`:
+
+```bash
+specify extension add risk --from https://github.com/leejsinclair/speckit-risk-declaration/archive/refs/tags/v0.1.0.zip --force
+```
+
+To uninstall:
+
+```bash
+specify extension remove risk
+```
+
+Installing, updating and removing do not create or change your criteria file.
+
+### From a local checkout
+
+To try changes that are not released, install from a clone of this repository:
 
 ```bash
 specify extension add --dev /path/to/speckit-risk-declaration
 ```
 
-To update from the same checkout:
-
-```bash
-specify extension add --dev /path/to/speckit-risk-declaration --force
-```
-
-This adds the command `speckit.risk.assess` and two optional hooks. Installing and updating
-do not create or change your criteria file.
+Add `--force` to install again after a change.
 
 ## When to run it
 

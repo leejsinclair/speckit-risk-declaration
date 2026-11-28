@@ -206,10 +206,20 @@ HELPER write --spec "<FEATURE_SPEC>" --block "<draft file>"
 ```
 
 Delete the draft file afterwards. The helper generates the readable summary and replaces only
-the risk section. If it refuses, `spec.md` is unchanged: report the diagnostics. When an
-earlier confirmation exists and the developer confirms a change, put the earlier decision
-first in `superseded_decisions`, followed by the ones already there; otherwise copy the list
-unchanged.
+the risk section. If it refuses, `spec.md` is unchanged: report the diagnostics.
+
+When a confirmation is stored and the developer confirms again, date the new `decision` with
+the day they confirm and compare it with the stored one, field by field:
+
+- **Any field differs**: put the stored decision first in `superseded_decisions`, followed by
+  the ones already there.
+- **Every field is the same** (for example a second confirmation on the same day that changes
+  only other content): copy the list unchanged. The helper refuses an added entry.
+
+Compare the rationale as it will be saved: when you leave it `null` on a confirmation of the
+recommended class, the helper fills in the recommendation's rationale.
+
+With no stored confirmation, or no new one from the developer, copy the list unchanged.
 
 Block shape (schema version 1):
 
@@ -294,9 +304,9 @@ stays unless the developer confirms a change.
   obligations and statements exactly as stored. Change only `recommendation` (with the new risk
   facts). A higher recommendation then reads as awaiting confirmation.
 - **The developer confirms a change** (including confirming the same class against your higher
-  recommendation): record a new `decision` with a new date, put the earlier one first in
-  `superseded_decisions`, and apply the confirmation rules above, including the Critical review
-  and the developer's own rationale for a class below the recommendation.
+  recommendation): record a new `decision`, set `superseded_decisions` as described under
+  [Writing the block](#writing-the-block), and apply the confirmation rules above, including
+  the Critical review and the developer's own rationale for a class below the recommendation.
 - **The stored block is `incomplete`**: you may ask for confirmation, under the same rules.
 
 Obligations the developer adds because of a new fact need a fresh confirmation, recorded the

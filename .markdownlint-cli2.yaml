@@ -1,0 +1,13 @@
+# Markdown lint. Rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+# MD033 (no raw HTML) stays on: it keeps script, iframe and similar tags out of documents.
+config:
+  MD013: false # line length: prose is wrapped by hand
+  MD024:
+    siblings_only: true # the same sub-heading may appear under different headings
+  MD041: false # templates/declared-risk-section.md is a section, so it starts at level 2
+  MD060: false # table column padding
+ignores:
+  - ".specify/**" # installed by Spec Kit
+  - ".claude/**"
+  - "tests/fixtures/**" # deliberately malformed test inputs
+  - "**/tdd-evidence.md" # written only by the TDD check script

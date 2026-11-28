@@ -76,6 +76,7 @@ Phase 0 output for [plan.md](plan.md). Supersedes the earlier research, which as
 - **Finding**: The repository has no package scripts, Makefile, CI configuration, or contributor documentation that defines a test command. setup.md asks to "use the existing repository's language, tooling, conventions and test practices", and none exist yet.
 - **Decision**: Planning does not choose a test framework. The Verification Plan records no test tooling (a single `None` row). Obligations are written now so that declaring a command later switches the checks on without other changes.
 - **Gap for the developer**: Declare how tests run (for example a Makefile target or a documented command) before `/speckit-implement`, then re-run `/speckit-plan` or edit the Verification commands table. Until then nothing is verified by tests.
+- **Resolved 2026-11-28**: The developer chose standard-library `unittest`. The commands are documented in `README.md` and recorded in the plan's Verification commands table.
 
 ## R-14 ISO 27001:2022
 

@@ -48,12 +48,12 @@ Validation Diagnostic ── produced by every read
 | `task_alignment` | Task Alignment | |
 | `obligation_scope` | map RVO → Scope Entry | Written by re-check only. |
 
-**Invariants**
+### Invariants
 
 1. `confirmed` ⇒ `decision.classification` ∈ {Low, Normal, Elevated, Critical}, `confirmed_by` non-empty and not an agent label (research R-8), `confirmed_on` valid date, rationale non-empty.
 2. `incomplete` ⇒ every `decision` field is `null`. An incomplete or invalid assessment never yields a class to any reader (FR-009, SC-001, SC-005).
 3. Confirmed class Critical ⇒ `critical_review` lists every `RS` ID and every mandatory `RVO` ID; otherwise the assessment is read as `incomplete` (EC-04).
-4. `below_recommendation` is `true` exactly when the confirmed class is lower than the recommendation or than any applicable factor-rule minimum; then `rationale_source` must be `human_written` (FR-011, FR-011a). A below-recommendation confirmation with no developer-written rationale is not confirmed: it is saved as `incomplete` under invariant 2.
+4. `below_recommendation` is `true` exactly when the confirmed class is lower than the recommendation or than any applicable factor-rule minimum; then `rationale_source` must be `human_written` (FR-011, FR-011a). A below-recommendation confirmation with no developer-written rationale is not confirmed: it is saved as `incomplete` under invariant 2. Both rules apply at the time of confirmation: a re-check recommendation raised afterwards (`new_risk_facts` non-empty) changes neither the confirmation nor the flag until the developer confirms again.
 5. `RS-nnn` and `RVO-nnn` IDs are unique across current and removed entries and never reused.
 6. No field holds a numeric score (FR-004). Classification never reads `obligation_scope` or `affected_components` (FR-030, FR-034).
 

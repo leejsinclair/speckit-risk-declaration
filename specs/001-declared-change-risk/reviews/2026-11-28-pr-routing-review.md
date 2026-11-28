@@ -23,13 +23,15 @@ All three are fixable with small contract additions; none requires the extension
 
 ## Team Lead — delivery, risk, load balancing
 
-**Strengths**
+### Strengths
+
 - Assessment happens before implementation, so scanning `specs/*/spec.md` forecasts upcoming Elevated/Critical review demand — the best capacity-planning signal in the system.
 - Missing ≠ Low (FR-009, SC-005) and "combined ≥ higher of the two" (FR-018) prevent under-routing by default.
 - `independent_review` / `manual` obligations give concrete review work to assign.
 - The below-recommendation flag exposes self-downgrades without blocking.
 
-**Gaps / risks**
+### Gaps / risks
+
 - `required_review.roles` was free text; a router cannot map it to people.
 - No domain or subsystem signal: risk factors are categories, not ownership areas.
 - No routing policy for incomplete or missing assessments.
@@ -40,12 +42,14 @@ All three are fixable with small contract additions; none requires the extension
 
 ## Senior Developer — architecture, boundaries, must-review files
 
-**Strengths**
+### Strengths
+
 - Stable, validated `RS-nnn` → `RVO-nnn` traceability.
 - The re-check's new-risk-fact detection (FR-014a) surfaces plan-introduced risk such as migrations.
 - Keeping declared and observed risk separate avoids duplicating the Workbench's sensitive-path rules.
 
-**Gaps / risks**
+### Gaps / risks
+
 - The obligation→file chain was convention only: RVO → task → path exists only if the planner cites the ID; otherwise file-level must-review silently degrades to the whole PR.
 - No declared scope (which components or boundaries); C4 linking was optional and unstructured.
 - No way to tie a partial PR to a subset of tasks or RVOs.
@@ -55,12 +59,14 @@ All three are fixable with small contract additions; none requires the extension
 
 ## Developer — ergonomics, clarity, friction
 
-**Strengths**
+### Strengths
+
 - AI drafts everything; confirmation is the only mandatory input (FR-012, SC-009).
 - Flags explain themselves via rationale, RS/RVO IDs, and cited criteria.
 - Non-blocking, so it does not fight branching or PR habits.
 
-**Gaps / risks**
+### Gaps / risks
+
 - Feature-level class causes false positives on low-risk slices — the fastest way to teach people to ignore the signal.
 - No guidance on when to re-run, or on what to put in a PR to link it.
 - Concurrent PRs editing the risk section risk merge conflicts.

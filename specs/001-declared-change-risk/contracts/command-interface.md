@@ -19,7 +19,7 @@ Traces to: spec FR-001, FR-002, FR-014–FR-016, FR-022, FR-024, FR-028, FR-030;
 
 | Mode | Chosen when | Does |
 |------|-------------|------|
-| Initial assessment | No declared block exists, or the developer asks to re-assess | Reads `spec.md` and criteria; drafts everything; asks only material questions; asks for confirmation; writes the section. If `tasks.md` already exists, also runs the re-check and sets `late_assessment` (EC-16). |
+| Initial assessment | No declared block exists, or the developer asks to re-assess | Reads `spec.md` and criteria; drafts everything; asks only material questions; writes the draft as incomplete (unless a confirmation is already recorded); asks for confirmation; writes the confirmed result. If `tasks.md` already exists, also runs the re-check and sets `late_assessment` (EC-16). |
 | Re-check | A block exists and `tasks.md` exists | Reads `plan.md` and `tasks.md`; reports gaps, orphaned references, new risk facts; writes alignment and obligation scope; prints PR reference blocks. Shows the prior confirmed class beside any new recommendation (EC-05). |
 
 The command never writes a file other than the risk section of `spec.md` and, once, an absent criteria file. It ends by reporting status, class (or "incomplete"), gaps, and next step, and never says verification passed or that the change is approved.

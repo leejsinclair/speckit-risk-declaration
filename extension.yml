@@ -1,0 +1,37 @@
+schema_version: "1.0"
+
+extension:
+  id: "risk"
+  name: "Declared Change Risk"
+  version: "0.1.0"
+  description: "Declare the consequences of a change before implementation: AI-drafted, human-confirmed, recorded in spec.md"
+  category: "process"
+  effect: "read-write"
+  author: "Lee Sinclair"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.15.0"
+  tools:
+    - name: "python3"
+      version: ">=3.9"
+      description: "Runs the deterministic helper that enforces the safety rules (standard library only)"
+      required: true
+
+provides:
+  commands:
+    - name: "speckit.risk.assess"
+      file: "commands/speckit.risk.assess.md"
+      description: "Assess declared change risk before planning, and re-check it after tasks"
+
+hooks:
+  before_plan:
+    command: "speckit.risk.assess"
+    optional: true
+    prompt: "Run the initial declared risk assessment before planning?"
+    description: "Initial declared change risk assessment"
+  after_tasks:
+    command: "speckit.risk.assess"
+    optional: true
+    prompt: "Re-check declared risk against the plan and tasks?"
+    description: "Re-check declared change risk against plan and tasks"

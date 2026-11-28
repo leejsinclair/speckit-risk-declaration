@@ -127,7 +127,7 @@ AI recommended Low; confirmed by A. Developer on 2026-11-28 (AI rationale accept
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - Low still needs an explicit human confirmation (EC-01); everything else was AI-drafted (`ai_accepted`).
 - `required_review.roles` is empty, so the rationale says why.
@@ -231,7 +231,7 @@ AI recommended Normal; confirmed by B. Developer on 2026-11-28. Re-check 2026-11
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - The developer edited only the residual-risk text (`human_edited`).
 - Re-check result `clear` and a fully mapped `obligation_scope`.
@@ -381,7 +381,7 @@ AI recommended Elevated (citing the project factor rule); confirmed by C. Develo
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - `criteria_cited` names the project rule the AI relied on.
 - All three `obligation_scope` forms: mapped (RVO-001), no citing task (RVO-002, also reported as a gap), and a citing task with no paths (RVO-003).
@@ -543,7 +543,7 @@ AI recommended Critical; confirmed by D. Developer on 2026-11-28 after reviewing
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - `critical_review` lists every failure scenario and every mandatory obligation. Without it the assessment would be read as incomplete (EC-04).
 - No second-person sign-off: independent scrutiny is expressed as obligation RVO-002 (`independent_review`) and role `domain-finance`.
@@ -648,7 +648,7 @@ AI recommended Critical. Not confirmed: deletion scope and recovery approach are
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - Every `decision` field is `null`. Consumers show this as a gap and route to triage; it is never read as Low.
 - The obligations are still drafted, so planning can account for them.
@@ -742,7 +742,7 @@ AI recommended Elevated; confirmed Normal by E. Developer on 2026-11-28, below r
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - `below_recommendation: true` and `rationale_source: human_written` are required together; the save is not blocked.
 - Routers treat this as Elevated for routing only (one class higher, capped at the higher of the Elevated recommendation and the Elevated factor minimum); the recorded class stays Normal.
@@ -895,7 +895,7 @@ Re-check 2026-11-29: plan adds a schema migration. AI recommended Elevated; conf
 ```
 ````
 
-**What to notice**
+### What to notice
 
 - `new_risk_facts` names what the plan introduced (FR-014a). A re-check never recommends a lower class.
 - The earlier decision is first in `superseded_decisions`, not overwritten (FR-010).

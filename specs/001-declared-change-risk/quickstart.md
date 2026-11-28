@@ -25,6 +25,7 @@ Expected: the extension lists command `speckit.risk.assess`; `.specify/extension
 2. Accept the `before_plan` prompt, or run `/speckit-risk-assess`.
 
 Expected:
+
 - `.specify/memory/risk-criteria.md` is created once, with an initial decision-log entry; the assessment says default criteria were used (VO-038).
 - The AI asks at most a few material questions, drafts every section, and recommends Elevated or higher with a rationale naming facts (MV-001, MV-002).
 - Confirming without edits writes `## Declared Change Risk` in `spec.md` with `assessment_status: confirmed`, provenance `ai_accepted`, a `criteria_version`, and `task_alignment.status: not_applicable` (VO-002, VO-013, VO-041).
@@ -33,7 +34,7 @@ Expected:
 Check the block independently of the extension:
 
 ```bash
-python3 scripts/python/declared_risk.py validate --spec specs/001-*/spec.md
+python3 .specify/extensions/risk/scripts/python/declared_risk.py validate --spec specs/001-*/spec.md
 ```
 
 Expected: exit 0 with no errors; effective class matches the confirmation.
@@ -44,6 +45,7 @@ Expected: exit 0 with no errors; effective class matches the confirmation.
 2. Accept the `after_tasks` prompt, or run `/speckit-risk-assess` again.
 
 Expected (VO-016, VO-030, VO-033, VO-018):
+
 - The uncited mandatory RVO is a gap; `task_alignment.status` is `gaps`.
 - `obligation_scope` has one entry per RVO: tasks and paths, or `unmapped` with a reason.
 - A ready-to-paste PR reference block is printed per task group.
@@ -69,7 +71,7 @@ Using fixtures under `tests/fixtures/` (or hand-edited copies of `spec.md`):
 
 ```bash
 printf 'Spec: specs/001-demo\nImplements: T020\n' > pr.txt
-python3 scripts/python/declared_risk.py pr-ref evaluate --feature-dir specs/001-demo --pr pr.txt --observed Normal
+python3 .specify/extensions/risk/scripts/python/declared_risk.py pr-ref evaluate --feature-dir specs/001-demo --pr pr.txt --observed Normal
 ```
 
 Expected for a Critical feature where T020 cites no mandatory RVO: declared floor Normal, combined Normal (VO-027). Remove the `Spec:` line: unlinked, floor Critical, route triage (VO-028). Pass a diff touching `spec.md` outside the risk section: `possibly_stale: true`, floor unchanged (VO-029).
@@ -80,4 +82,10 @@ Edit `.specify/memory/risk-criteria.md`, record its checksum, re-run `specify ex
 
 ## 7. Automated suite
 
-No test command is declared yet (plan, Verification commands). Once the developer declares one, run it here; until then this guide and the manual checks MV-001–MV-007 are the only validation, and nothing is reported as verified by tests.
+From this repository (not the host project):
+
+```bash
+python3 -m unittest discover -s tests -t . -p "test_*.py"
+```
+
+Expected: all tests pass. The suite does not cover the manual checks MV-001–MV-007, which a person performs and records.

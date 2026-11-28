@@ -16,7 +16,7 @@ Deliver a standalone Spec Kit extension with one command, `speckit.risk.assess`,
 
 **Storage**: Files only — the risk section of the feature's `spec.md`; `.specify/memory/risk-criteria.md` (research R-4, R-5)
 
-**Testing**: None declared in the repository. Planning does not choose a framework (research R-13); see Verification commands
+**Testing**: Standard-library `unittest`, chosen by the developer at the start of implementation (research R-13); see Verification commands
 
 **Target Platform**: Any OS where Spec Kit runs with `python3`; agent-agnostic command file
 
@@ -112,7 +112,7 @@ README.md
 | Task lines don't name paths | `no_paths` recorded; consumers treat `unmapped` as "no hint", not "no risk" |
 | Agent writes its own name as confirmer | Agent-label check (R-8); not authentication, by design |
 | Criteria file used to weaken safety | No field can express it; invalid parts warned and ignored (R-5) |
-| No test command declared yet | Recorded as a gap; obligations ready for when a command is declared (R-13) |
+| Prompt behaviour in the command file cannot be unit tested | Helper behaviour is tested with `unittest`; AI judgement has manual checks MV-001 to MV-007 (R-2) |
 | Spec Kit hook names differ across versions | Pin the minimum Spec Kit version in the manifest after an install test (MV-006) |
 
 ## Complexity Tracking
@@ -145,9 +145,10 @@ FR-011a, FR-012a and FR-014a carry a letter suffix that the Integrated TDD check
 
 | ID | Command | Scope | Source |
 |----|---------|-------|--------|
-| None | - | - | - |
+| all | `python3 -m unittest discover -s tests -t . -p "test_*.py"` | broad | README.md, "Running the tests" |
+| one | `python3 -m unittest {select}` | focused | README.md, "Running the tests" |
 
-The project has no test tooling: no package scripts, Makefile, CI configuration or contributor documentation defines a test command, so nothing will be verified by tests. The process never chooses a framework. Declaring a command here later (with its source) switches the checks on with no other change.
+The developer chose standard-library `unittest` at the start of implementation (2026-11-28, task T005, research R-13). No third-party test dependency is installed.
 
 ### Verification obligations
 

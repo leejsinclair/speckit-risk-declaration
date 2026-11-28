@@ -262,14 +262,14 @@ The new extension must complement this functionality.
 
 There are two distinct assessments:
 
-**Declared risk**
+### Declared risk
 
 - Established during specification.
 - Based on potential business and operational consequences.
 - Human-confirmed.
 - Establishes the minimum expected scrutiny and verification.
 
-**Observed risk**
+### Observed risk
 
 - Established during implementation and PR review.
 - Based on changed files, sensitive paths, architecture impact and code analysis.

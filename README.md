@@ -183,6 +183,10 @@ The extension does not guess and does not overwrite a section it cannot trust. K
 - [ISO 27001](docs/iso27001.md): what this does and does not support
 - [Examples](examples/README.md)
 
+## License
+
+[MIT](LICENSE)
+
 ## Linting and git hooks
 
 Development checks run through [pre-commit](https://pre-commit.com). They are not part of the
